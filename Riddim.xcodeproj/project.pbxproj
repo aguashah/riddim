@@ -1,0 +1,587 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0229EBF4F5B8B0DC06A5169D /* RhythmEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A5DE1B0EA947797D6836135 /* RhythmEngine.swift */; };
+		087376E8E29BBB35A11C52C1 /* Confetti.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F3BAB90DE53A192DC3038C /* Confetti.swift */; };
+		09F879732A231C529871F7B2 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0333CD34AF9C716356CAA134 /* SplashView.swift */; };
+		1784997F1C1AC1A30944A414 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D1D5F8B06F37308C54DCBD /* RootView.swift */; };
+		1C8B9D4B83F453485C2C7008 /* GroovesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA403B972720A8E5DF8FE88E /* GroovesView.swift */; };
+		281498E942F119085C7CDB4D /* TierBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA2A6797B278AD505DD8F835 /* TierBadge.swift */; };
+		2B81D8FD0DF0840F9DAF39E9 /* RiddimApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67485FF81A1866C61091E021 /* RiddimApp.swift */; };
+		452B1DE974AB068D67EAB991 /* TapExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3145BCE64DA846990A7326AB /* TapExerciseView.swift */; };
+		553BD3D63B0425857A951899 /* TierTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F7E23F3CB030F4C83F1452 /* TierTheme.swift */; };
+		67C479B3CC9F82081FBE2C60 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58E5CC1CF4E36F41838AC75A /* Theme.swift */; };
+		67E38981D141F733ED0C1573 /* MeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45EFD169A6BCD7A982E7CB7 /* MeView.swift */; };
+		6F819E34D42B1D583712213F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4FAA14732A1A01A337D933 /* Components.swift */; };
+		758DFC847CCB3CE134D542AE /* TapPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE53736EBD42A3AC0915DE2 /* TapPad.swift */; };
+		7C2282ACE815AD6738C53F23 /* CalibrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677E63937A20401D1AE3DC7A /* CalibrationView.swift */; };
+		83D598AE6A1178A0B1EAACF7 /* LessonItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB6390304B303D7668A20FD /* LessonItems.swift */; };
+		88E86AE6A6751059DD3EA0FF /* RankViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 859F35639469D6BA0A813B63 /* RankViews.swift */; };
+		8B0770AAB67833678F9E04F1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA767D224B398B00223A099F /* Models.swift */; };
+		8F69D3A1FE3221B591CC3F83 /* PathView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B682D98045C89C40BA65361C /* PathView.swift */; };
+		A0785D0ECEFAF65A26909760 /* LessonPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC9DBBD28C79C2EFA7BA6B26 /* LessonPlayerView.swift */; };
+		AD57A8FE3844BAD493F953F9 /* CelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254EFBB9429B944A6DDEB31F /* CelebrationView.swift */; };
+		B32DCC840A36EBF98FEC7F71 /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E864939595D248A5B8ADDD /* Sound.swift */; };
+		B33616F36DF48BAD03F3A05E /* MetronomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6A0CE867F8B79D30DC110FD /* MetronomeView.swift */; };
+		CBDE1561266CF7F7CFD66D74 /* Necklace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA4F2A14F9EE3BF3B48AD4C /* Necklace.swift */; };
+		D75A87A824C952AB3843FE29 /* ProfileViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63DE169B690B6F2BF1F322EC /* ProfileViews.swift */; };
+		DAF3C11C3F21FBBAC4370D64 /* RiddimCore in Frameworks */ = {isa = PBXBuildFile; productRef = 19E5D20F7778CD1B485D0C7A /* RiddimCore */; };
+		E6AD83981F392088C61DFA13 /* DebugArgs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21FBE20B650A225D62D55132 /* DebugArgs.swift */; };
+		E80B2270CA46E62131E914D0 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F463366A854D14FC6061FFD /* OnboardingView.swift */; };
+		F335E78B4BD9BB6FD3ABAB56 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C644D5F5E02DFE69287CDF1D /* Assets.xcassets */; };
+		F97B97FCA2C33253407C25A4 /* RhythmDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4300EDD4653309A1FD3F2DE /* RhythmDetailView.swift */; };
+		FD28A5DA02D51AF21A49AE3C /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E344495284E88598B1BE93 /* ProgressStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0333CD34AF9C716356CAA134 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		0A5DE1B0EA947797D6836135 /* RhythmEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RhythmEngine.swift; sourceTree = "<group>"; };
+		0AC6B47E817794CACB768C4D /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		1C9D14AACBAC28A4EE28B5FA /* RiddimCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RiddimCore; path = Packages/RiddimCore; sourceTree = SOURCE_ROOT; };
+		21FBE20B650A225D62D55132 /* DebugArgs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugArgs.swift; sourceTree = "<group>"; };
+		254EFBB9429B944A6DDEB31F /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
+		298F11D575A3DCF663C21D51 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2E4FAA14732A1A01A337D933 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		3145BCE64DA846990A7326AB /* TapExerciseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapExerciseView.swift; sourceTree = "<group>"; };
+		40F3BAB90DE53A192DC3038C /* Confetti.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Confetti.swift; sourceTree = "<group>"; };
+		4F463366A854D14FC6061FFD /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		58E5CC1CF4E36F41838AC75A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		62F7E23F3CB030F4C83F1452 /* TierTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TierTheme.swift; sourceTree = "<group>"; };
+		63DE169B690B6F2BF1F322EC /* ProfileViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViews.swift; sourceTree = "<group>"; };
+		67485FF81A1866C61091E021 /* RiddimApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiddimApp.swift; sourceTree = "<group>"; };
+		677E63937A20401D1AE3DC7A /* CalibrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationView.swift; sourceTree = "<group>"; };
+		7544C2C4B17AB0B166FEFAAF /* Riddim.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Riddim.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		82E864939595D248A5B8ADDD /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
+		859F35639469D6BA0A813B63 /* RankViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankViews.swift; sourceTree = "<group>"; };
+		9BA4F2A14F9EE3BF3B48AD4C /* Necklace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Necklace.swift; sourceTree = "<group>"; };
+		9DB6390304B303D7668A20FD /* LessonItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonItems.swift; sourceTree = "<group>"; };
+		A6A0CE867F8B79D30DC110FD /* MetronomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetronomeView.swift; sourceTree = "<group>"; };
+		AFE53736EBD42A3AC0915DE2 /* TapPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TapPad.swift; sourceTree = "<group>"; };
+		B682D98045C89C40BA65361C /* PathView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathView.swift; sourceTree = "<group>"; };
+		BA403B972720A8E5DF8FE88E /* GroovesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroovesView.swift; sourceTree = "<group>"; };
+		C4300EDD4653309A1FD3F2DE /* RhythmDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RhythmDetailView.swift; sourceTree = "<group>"; };
+		C5E344495284E88598B1BE93 /* ProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStore.swift; sourceTree = "<group>"; };
+		C644D5F5E02DFE69287CDF1D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DC9DBBD28C79C2EFA7BA6B26 /* LessonPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonPlayerView.swift; sourceTree = "<group>"; };
+		E3D1D5F8B06F37308C54DCBD /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		F45EFD169A6BCD7A982E7CB7 /* MeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeView.swift; sourceTree = "<group>"; };
+		FA2A6797B278AD505DD8F835 /* TierBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TierBadge.swift; sourceTree = "<group>"; };
+		FA767D224B398B00223A099F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		351D45E8D9A6F187D7A6846F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAF3C11C3F21FBBAC4370D64 /* RiddimCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		02B77558854A11341686A1FF /* Profiles */ = {
+			isa = PBXGroup;
+			children = (
+				63DE169B690B6F2BF1F322EC /* ProfileViews.swift */,
+			);
+			path = Profiles;
+			sourceTree = "<group>";
+		};
+		09B6740384BEDFD3595B000F /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				0A5DE1B0EA947797D6836135 /* RhythmEngine.swift */,
+				82E864939595D248A5B8ADDD /* Sound.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		14E9153F4F44D3EA9D9A2BA1 /* Learn */ = {
+			isa = PBXGroup;
+			children = (
+				254EFBB9429B944A6DDEB31F /* CelebrationView.swift */,
+				9DB6390304B303D7668A20FD /* LessonItems.swift */,
+				DC9DBBD28C79C2EFA7BA6B26 /* LessonPlayerView.swift */,
+				B682D98045C89C40BA65361C /* PathView.swift */,
+			);
+			path = Learn;
+			sourceTree = "<group>";
+		};
+		223E78262BC28586059F0C01 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				FA767D224B398B00223A099F /* Models.swift */,
+				C5E344495284E88598B1BE93 /* ProgressStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		2C73DFA509528D66266AD5DC /* Me */ = {
+			isa = PBXGroup;
+			children = (
+				677E63937A20401D1AE3DC7A /* CalibrationView.swift */,
+				F45EFD169A6BCD7A982E7CB7 /* MeView.swift */,
+			);
+			path = Me;
+			sourceTree = "<group>";
+		};
+		38739F66FE7EFBC3028D89C2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C644D5F5E02DFE69287CDF1D /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		77B38431F5B5016A0808BD2B /* Exercise */ = {
+			isa = PBXGroup;
+			children = (
+				3145BCE64DA846990A7326AB /* TapExerciseView.swift */,
+				AFE53736EBD42A3AC0915DE2 /* TapPad.swift */,
+			);
+			path = Exercise;
+			sourceTree = "<group>";
+		};
+		8E77AC14514475FD95951C66 /* Riddim */ = {
+			isa = PBXGroup;
+			children = (
+				298F11D575A3DCF663C21D51 /* Info.plist */,
+				C721488B306E9EBBFA2B446E /* App */,
+				09B6740384BEDFD3595B000F /* Audio */,
+				223E78262BC28586059F0C01 /* Data */,
+				F40D3C5A7D2381EAFD3AA3F2 /* Design */,
+				9FD3E55247656C640425B7AA /* Features */,
+				38739F66FE7EFBC3028D89C2 /* Resources */,
+			);
+			path = Riddim;
+			sourceTree = "<group>";
+		};
+		99E86AC1ED00A5514329D3CE = {
+			isa = PBXGroup;
+			children = (
+				FD4F11DF8B91D1799CDC9944 /* Config */,
+				C11BFC4D3BA438A3E8B580A0 /* Packages */,
+				8E77AC14514475FD95951C66 /* Riddim */,
+				D5EDAC82BAD844F965373D53 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9FD3E55247656C640425B7AA /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				77B38431F5B5016A0808BD2B /* Exercise */,
+				D2316B41F02180B2318D737F /* Grooves */,
+				14E9153F4F44D3EA9D9A2BA1 /* Learn */,
+				2C73DFA509528D66266AD5DC /* Me */,
+				E94850C569DC2372505F02A8 /* Onboarding */,
+				02B77558854A11341686A1FF /* Profiles */,
+				F50CBCB5A0471519431107EE /* Ranks */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		C11BFC4D3BA438A3E8B580A0 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				1C9D14AACBAC28A4EE28B5FA /* RiddimCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		C721488B306E9EBBFA2B446E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				21FBE20B650A225D62D55132 /* DebugArgs.swift */,
+				67485FF81A1866C61091E021 /* RiddimApp.swift */,
+				E3D1D5F8B06F37308C54DCBD /* RootView.swift */,
+				0333CD34AF9C716356CAA134 /* SplashView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D2316B41F02180B2318D737F /* Grooves */ = {
+			isa = PBXGroup;
+			children = (
+				BA403B972720A8E5DF8FE88E /* GroovesView.swift */,
+				A6A0CE867F8B79D30DC110FD /* MetronomeView.swift */,
+				C4300EDD4653309A1FD3F2DE /* RhythmDetailView.swift */,
+			);
+			path = Grooves;
+			sourceTree = "<group>";
+		};
+		D5EDAC82BAD844F965373D53 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7544C2C4B17AB0B166FEFAAF /* Riddim.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E94850C569DC2372505F02A8 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				4F463366A854D14FC6061FFD /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		F40D3C5A7D2381EAFD3AA3F2 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				2E4FAA14732A1A01A337D933 /* Components.swift */,
+				40F3BAB90DE53A192DC3038C /* Confetti.swift */,
+				9BA4F2A14F9EE3BF3B48AD4C /* Necklace.swift */,
+				58E5CC1CF4E36F41838AC75A /* Theme.swift */,
+				FA2A6797B278AD505DD8F835 /* TierBadge.swift */,
+				62F7E23F3CB030F4C83F1452 /* TierTheme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		F50CBCB5A0471519431107EE /* Ranks */ = {
+			isa = PBXGroup;
+			children = (
+				859F35639469D6BA0A813B63 /* RankViews.swift */,
+			);
+			path = Ranks;
+			sourceTree = "<group>";
+		};
+		FD4F11DF8B91D1799CDC9944 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				0AC6B47E817794CACB768C4D /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FB8DC3398BDEF07F02119E0D /* Riddim */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 95E5C4049C84A9256D405E94 /* Build configuration list for PBXNativeTarget "Riddim" */;
+			buildPhases = (
+				90E4E336E585AC57BBCF93B8 /* Sources */,
+				4802243BADD0857DCE096104 /* Resources */,
+				351D45E8D9A6F187D7A6846F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Riddim;
+			packageProductDependencies = (
+				19E5D20F7778CD1B485D0C7A /* RiddimCore */,
+			);
+			productName = Riddim;
+			productReference = 7544C2C4B17AB0B166FEFAAF /* Riddim.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1985F79AEB6442E6F66A9344 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FB8DC3398BDEF07F02119E0D = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A582FEC74322C8D9543C4457 /* Build configuration list for PBXProject "Riddim" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 99E86AC1ED00A5514329D3CE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				46F6028C90F0795FB09FF735 /* XCLocalSwiftPackageReference "Packages/RiddimCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D5EDAC82BAD844F965373D53 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FB8DC3398BDEF07F02119E0D /* Riddim */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4802243BADD0857DCE096104 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F335E78B4BD9BB6FD3ABAB56 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		90E4E336E585AC57BBCF93B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C2282ACE815AD6738C53F23 /* CalibrationView.swift in Sources */,
+				AD57A8FE3844BAD493F953F9 /* CelebrationView.swift in Sources */,
+				6F819E34D42B1D583712213F /* Components.swift in Sources */,
+				087376E8E29BBB35A11C52C1 /* Confetti.swift in Sources */,
+				E6AD83981F392088C61DFA13 /* DebugArgs.swift in Sources */,
+				1C8B9D4B83F453485C2C7008 /* GroovesView.swift in Sources */,
+				83D598AE6A1178A0B1EAACF7 /* LessonItems.swift in Sources */,
+				A0785D0ECEFAF65A26909760 /* LessonPlayerView.swift in Sources */,
+				67E38981D141F733ED0C1573 /* MeView.swift in Sources */,
+				B33616F36DF48BAD03F3A05E /* MetronomeView.swift in Sources */,
+				8B0770AAB67833678F9E04F1 /* Models.swift in Sources */,
+				CBDE1561266CF7F7CFD66D74 /* Necklace.swift in Sources */,
+				E80B2270CA46E62131E914D0 /* OnboardingView.swift in Sources */,
+				8F69D3A1FE3221B591CC3F83 /* PathView.swift in Sources */,
+				D75A87A824C952AB3843FE29 /* ProfileViews.swift in Sources */,
+				FD28A5DA02D51AF21A49AE3C /* ProgressStore.swift in Sources */,
+				88E86AE6A6751059DD3EA0FF /* RankViews.swift in Sources */,
+				F97B97FCA2C33253407C25A4 /* RhythmDetailView.swift in Sources */,
+				0229EBF4F5B8B0DC06A5169D /* RhythmEngine.swift in Sources */,
+				2B81D8FD0DF0840F9DAF39E9 /* RiddimApp.swift in Sources */,
+				1784997F1C1AC1A30944A414 /* RootView.swift in Sources */,
+				B32DCC840A36EBF98FEC7F71 /* Sound.swift in Sources */,
+				09F879732A231C529871F7B2 /* SplashView.swift in Sources */,
+				452B1DE974AB068D67EAB991 /* TapExerciseView.swift in Sources */,
+				758DFC847CCB3CE134D542AE /* TapPad.swift in Sources */,
+				67C479B3CC9F82081FBE2C60 /* Theme.swift in Sources */,
+				281498E942F119085C7CDB4D /* TierBadge.swift in Sources */,
+				553BD3D63B0425857A951899 /* TierTheme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		32594BDE4EC2E8D4543079B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0AC6B47E817794CACB768C4D /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8E027974AF34AE06B37B0E06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Riddim/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.slicingreaper.riddim;
+				PRODUCT_NAME = Riddim;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BC91B4D04B4DFB9EC2BD7125 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0AC6B47E817794CACB768C4D /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DF212C0B589A63A499B6EB3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Riddim/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.slicingreaper.riddim;
+				PRODUCT_NAME = Riddim;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		95E5C4049C84A9256D405E94 /* Build configuration list for PBXNativeTarget "Riddim" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF212C0B589A63A499B6EB3F /* Debug */,
+				8E027974AF34AE06B37B0E06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A582FEC74322C8D9543C4457 /* Build configuration list for PBXProject "Riddim" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC91B4D04B4DFB9EC2BD7125 /* Debug */,
+				32594BDE4EC2E8D4543079B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		46F6028C90F0795FB09FF735 /* XCLocalSwiftPackageReference "Packages/RiddimCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/RiddimCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		19E5D20F7778CD1B485D0C7A /* RiddimCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RiddimCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1985F79AEB6442E6F66A9344 /* Project object */;
+}

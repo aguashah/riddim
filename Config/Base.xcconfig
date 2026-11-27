@@ -1,0 +1,4 @@
+// Shared build settings. Put your Apple Team ID in Config/Local.xcconfig (git-ignored):
+//   DEVELOPMENT_TEAM = ABCDE12345
+// See docs/RUN_ON_IPHONE.md.
+#include? "Local.xcconfig"

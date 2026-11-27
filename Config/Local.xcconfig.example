@@ -1,0 +1,4 @@
+// Copy to Config/Local.xcconfig and fill in your Team ID (Xcode → Settings → Accounts → your Apple ID → Team).
+DEVELOPMENT_TEAM = YOURTEAMID
+// Free Apple IDs need a bundle id nobody else has used. Change the suffix if Xcode complains.
+// PRODUCT_BUNDLE_IDENTIFIER = com.slicingreaper.riddim.x
