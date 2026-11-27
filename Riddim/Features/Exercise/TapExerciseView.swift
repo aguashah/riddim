@@ -19,6 +19,9 @@ struct TapExerciseView: View {
     @State private var feedbackID = 0
     @State private var musicToken: UUID?
     @State private var shownScore = 0
+    /// True once the engine is actually playing this run (guards "Play again" against the last run's finished flag).
+    @State private var armed = false
+    @State private var runID = 0
 
     private var rhythm: Rhythm? { Library.rhythm(spec.rhythmID) }
     private var tolerance: Tolerance { spec.tolerance.clamped(minGap: arrangement?.minGap ?? 1) }
@@ -54,6 +57,13 @@ struct TapExerciseView: View {
             Text(title).font(.rd(30, .heavy)).foregroundStyle(.white).rise(0.02)
             Text(instructions).font(.rd(17, .semibold)).foregroundStyle(Color.rdTextDim)
                 .fixedSize(horizontal: false, vertical: true).rise(0.08)
+            if spec.soloCycles > 0 || spec.echo {
+                Label(spec.echo ? "Listen for one cycle, then tap it back straight away. A countdown tells you when it's your turn."
+                                : "When the dots stop, don't stop! Keep tapping right through. A countdown warns you just before.",
+                      systemImage: "info.circle.fill")
+                    .font(.rd(14, .bold)).foregroundStyle(Color.rdOrange)
+                    .fixedSize(horizontal: false, vertical: true).rise(0.11)
+            }
             if let r = rhythm {
                 HStack(spacing: 8) {
                     Pill(text: "\(spec.bpm) BPM", icon: "metronome.fill")
@@ -90,6 +100,8 @@ struct TapExerciseView: View {
                 statusLine(now)
                     .padding(.top, 20)
                 if let a = arrangement {
+                    SectionBar(arrangement: a, now: now)
+                        .padding(.horizontal, Metrics.gutter)
                     Lane(arrangement: a, now: now, judged: judged, tolerance: tolerance)
                         .frame(height: 120)
                         .padding(.horizontal, Metrics.gutter)
@@ -102,13 +114,14 @@ struct TapExerciseView: View {
             }
             .frame(maxWidth: .infinity)
         }
-        .task(id: phaseKey) { await watch() }
+        .task(id: runID) { await watch() }
     }
 
     private func statusLine(_ now: Double) -> some View {
         let (big, small) = status(now)
+        let urgent = countdown(now) != nil || arrangement?.section(at: now).map { [.solo, .response].contains($0.kind) && now - $0.start < 1.5 } == true
         return VStack(spacing: 6) {
-            Text(big).font(.rd(30, .heavy)).foregroundStyle(.white)
+            Text(big).font(.rd(urgent ? 40 : 30, .heavy)).foregroundStyle(urgent ? Color.rdOrange : .white)
                 .contentTransition(.numericText())
                 .id(big)
                 .transition(.opacity.combined(with: .offset(y: 8)))
@@ -120,17 +133,31 @@ struct TapExerciseView: View {
     private func status(_ now: Double) -> (String, String) {
         guard let a = arrangement, now >= 0, let s = a.section(at: now) else { return ("Get ready", " ") }
         let what = rhythm.map { spec.tap == .rhythm ? $0.tapName : "the line" } ?? "the beat"
+        if let n = countdown(now) {
+            let next = a.sections.first { $0.start >= s.end - 0.001 }
+            return ("\(n)", next?.kind == .response ? "Your turn in…" : "On your own in… keep tapping!")
+        }
         switch s.kind {
         case .countIn:
             let clicks = a.events.filter { Double($0.frame) / a.sampleRate < s.end }.count
             let passed = a.events.filter { Double($0.frame) / a.sampleRate <= now && Double($0.frame) / a.sampleRate < s.end }.count
             return (passed == 0 ? "Get ready" : "\(max(1, clicks - passed + 1))", "Count-in")
         case .guide: return ("Tap \(what)", spec.soloCycles > 0 ? "Then keep it going yourself" : "Follow the dots")
-        case .solo: return (spec.solo == .silent ? "Keep it going!" : "On your own!", spec.solo == .silent ? "Silence. Trust your inner clock." : "Your part dropped out")
+        case .solo: return ("Keep going!", spec.solo == .silent ? "Don't stop: the beat is still there, in your head" : "Don't stop: your part dropped out, you play it")
         case .call: return ("Listen…", "Then play it back")
-        case .response: return ("Your turn!", "Play it back")
+        case .response: return ("Your turn!", "Play back what you just heard")
         case .ending: return ("Done!", " ")
         }
+    }
+
+    /// Beats left before the part you play on your own (solo or response), when it's close. nil otherwise.
+    private func countdown(_ now: Double) -> Int? {
+        guard let a = arrangement, let r = rhythm, let s = a.section(at: now), s.kind == .guide || s.kind == .call,
+              let next = a.sections.first(where: { $0.start >= s.end - 0.001 }), next.kind == .solo || next.kind == .response
+        else { return nil }
+        let beat = a.stepSeconds * Double(r.stepsPerBeat)
+        let n = Int(((next.start - now) / beat).rounded(.up))
+        return (1...4).contains(n) && next.start - now <= 4.5 ? n : nil
     }
 
     @ViewBuilder private var feedbackView: some View {
@@ -165,19 +192,25 @@ struct TapExerciseView: View {
     private func start() {
         guard let a = Arranger.exercise(spec, sampleRate: RhythmEngine.shared.sampleRate) else { return }
         if musicToken == nil { musicToken = Music.shared.enter(.tapping) }
+        RhythmEngine.shared.stop()
         arrangement = a
         taps = []; judged = [:]; feedback = nil
+        armed = false
+        runID += 1
+        let run = runID
         SFX.play(.start)
         phase = .running
         // Let the start sound clear before the count-in.
         Task {
             try? await Task.sleep(for: .milliseconds(250))
+            guard run == runID, phase == .running else { return }
             RhythmEngine.shared.play(a)
+            armed = true
         }
     }
 
     private func tap(_ timestamp: TimeInterval) {
-        guard let a = arrangement, let t = RhythmEngine.shared.time(ofTouch: timestamp) else { return }
+        guard armed, let a = arrangement, let t = RhythmEngine.shared.time(ofTouch: timestamp) else { return }
         taps.append(t)
         // Live judgement against the nearest target still free.
         let tol = tolerance
@@ -206,7 +239,7 @@ struct TapExerciseView: View {
         #endif
         while phase == .running {
             try? await Task.sleep(for: .milliseconds(40))
-            guard let a = arrangement else { continue }
+            guard armed, let a = arrangement else { continue }
             let now = RhythmEngine.shared.playhead() ?? 0
             #if DEBUG
             if DebugArgs.has("-fakeTaps") {
@@ -325,7 +358,7 @@ struct Lane: View {
                 ctx.fill(Path(ellipseIn: rect), with: .color(color))
             }
             if hidden {
-                let text = Text(section?.kind == .response ? "from memory" : "no dots now").font(.rd(13, .heavy)).foregroundColor(Color.rdTextFaint)
+                let text = Text(section?.kind == .response ? "from memory" : "keep tapping").font(.rd(13, .heavy)).foregroundColor(Color.rdTextFaint)
                 ctx.draw(text, at: CGPoint(x: size.width * 0.62, y: midY))
             }
         }
@@ -372,5 +405,54 @@ struct BeatDots: View {
         }
         let step = Int(into / arrangement.stepSeconds) % max(1, r.steps)
         return (starts.lastIndex { $0 <= step }) ?? 0
+    }
+}
+
+/// The exercise at a glance: grey count-in, accent "with help", orange "on your own", and where you are now.
+struct SectionBar: View {
+    let arrangement: Arrangement
+    let now: Double
+
+    var body: some View {
+        let parts = arrangement.sections.filter { $0.kind != .ending }
+        let total = max(0.001, (parts.last?.end ?? 1) - (parts.first?.start ?? 0))
+        let hasSolo = parts.contains { $0.kind == .solo || $0.kind == .response }
+        VStack(spacing: 6) {
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    HStack(spacing: 2) {
+                        ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
+                            Capsule().fill(color(p.kind).opacity(now >= p.end ? 0.45 : 1))
+                                .frame(width: max(2, geo.size.width * (p.end - p.start) / total - 2))
+                        }
+                    }
+                    Circle().fill(.white).frame(width: 14, height: 14)
+                        .offset(x: max(0, min(geo.size.width - 14, geo.size.width * (now - (parts.first?.start ?? 0)) / total - 7)))
+                }
+            }
+            .frame(height: 14)
+            if hasSolo {
+                HStack(spacing: 14) {
+                    legend(.rdAccent, arrangement.sections.contains { $0.kind == .call } ? "listen" : "with help")
+                    legend(.rdOrange, arrangement.sections.contains { $0.kind == .call } ? "your turn" : "on your own")
+                    Spacer()
+                }
+            }
+        }
+    }
+
+    private func legend(_ c: Color, _ t: String) -> some View {
+        HStack(spacing: 5) {
+            Circle().fill(c).frame(width: 8, height: 8)
+            Text(t).font(.rd(11, .heavy)).textCase(.uppercase).tracking(0.6).foregroundStyle(Color.rdTextDim)
+        }
+    }
+
+    private func color(_ k: RiddimCore.Section.Kind) -> Color {
+        switch k {
+        case .countIn, .ending: .rdCardRaised
+        case .guide, .call: .rdAccent
+        case .solo, .response: .rdOrange
+        }
     }
 }
