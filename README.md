@@ -1,6 +1,6 @@
 # 🥁 Riddim: keep your rhythm
 
-**▶ [See it in action](https://slicingreaper.github.io/riddim/)**: screenshots and a tour. Run it yourself with Xcode (below).
+**▶ [See it in action](https://aguashah.github.io/riddim/)**: screenshots and a tour. Run it yourself with Xcode (below).
 
 ![iOS 18+](https://img.shields.io/badge/iOS-18%2B-2F80FF?style=flat-square&logo=apple&logoColor=white&labelColor=000000) ![SwiftUI](https://img.shields.io/badge/SwiftUI-native-2F80FF?style=flat-square&logo=swift&logoColor=white&labelColor=000000) ![Vibecoded](https://img.shields.io/badge/vibecoded-with%20Claude-ff5ad9?style=flat-square&labelColor=000000)
 
