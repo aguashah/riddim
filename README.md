@@ -1,5 +1,7 @@
 # 🥁 Riddim: keep your rhythm
 
+**▶ [See it in action](https://slicingreaper.github.io/riddim/)**: screenshots and a tour. Run it yourself with Xcode (below).
+
 ![iOS 18+](https://img.shields.io/badge/iOS-18%2B-2F80FF?style=flat-square&logo=apple&logoColor=white&labelColor=000000) ![SwiftUI](https://img.shields.io/badge/SwiftUI-native-2F80FF?style=flat-square&logo=swift&logoColor=white&labelColor=000000) ![Vibecoded](https://img.shields.io/badge/vibecoded-with%20Claude-ff5ad9?style=flat-square&labelColor=000000)
 
 > 🤖 **Vibecoded.** This app was built by AI ([Claude](https://claude.ai)) from my prompts. I decided what to build and how it behaves, and I test it on my own iPhone, but I didn't type most of the code. Treat it as a well-used prototype, not production software.
